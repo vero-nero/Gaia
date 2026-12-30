@@ -1,0 +1,126 @@
+.route{height:100%;isolation:isolate;position:relative;overflow:hidden;--pad:clamp(16px,1.8vw,32px);--ocean:#c1dfeb;--track:#293f51;background:var(--ocean);user-select:none;container-type:inline-size}
+.route .pan{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--ocean);font:inherit}
+.pan:focus-visible{outline-offset:-3px}
+/* Hides hairlines between tiles at in-between zoom levels, as Leaflet does for images. */
+.pan canvas.leaflet-tile{mix-blend-mode:plus-lighter}
+.leaflet-names-pane{z-index:350;pointer-events:none}
+.pan path{stroke:var(--track);stroke-width:3.5;stroke-linecap:round;fill:none}
+.pan .halo{stroke:#fff;stroke-width:6.5;opacity:.92}
+.pan .unbooked{stroke-dasharray:6 8}
+.pan .ground{stroke-width:3;stroke-linejoin:round}
+.pan .ground.halo{stroke-width:6}
+.pan .ground.unbooked{stroke-dasharray:5 5.5}
+.place{position:absolute;display:flex;align-items:center;gap:4px;white-space:nowrap;translate:-50% -50%;text-shadow:0 1px 3px #fff,0 0 3px #fffd}
+.place.country{color:#7d7e74;font-size:clamp(11px,1.42cqw,18px);font-weight:620;letter-spacing:.24em}
+.place.water{font:italic 500 clamp(13px,1.75cqw,20px) Georgia,serif;color:#588ba2;letter-spacing:.09em;text-shadow:none}
+.town,.capital{font-size:clamp(11px,1.2cqw,14px);color:#707067;font-weight:510;translate:-2px -50%}
+.town::before,.capital::before{content:'';flex:none;width:4px;height:4px;border-radius:50%;background:#919389;box-shadow:0 0 0 1px #fffd}
+.capital{color:#525853;font-size:clamp(12px,1.42cqw,18px);font-weight:650}
+.capital::before{width:7px;height:7px;background:#575e5c}
+/* Leaflet sets transform on these, so scale their contents instead and don't animate it. */
+.leg,.pin{position:absolute;translate:-50% -50%;display:grid;place-items:center;overflow:visible;pointer-events:auto;transition:none}
+.leg{background:#fff;border-radius:50%;height:31px;width:31px;color:var(--track);box-shadow:0 2px 6px #12253136,0 0 0 1px #182f3d16}
+.pin{height:40px;width:40px;outline:none}
+.marker,.pin-name{position:absolute;translate:-50% -50%;left:50%;top:50%;box-shadow:0 2px 6px #1f343f33,0 0 0 1px #1b2b380b}
+.marker{display:grid;place-items:center;background:var(--color);color:white;height:39px;width:39px;font-size:17px;font-weight:780;border-radius:50%;border:3px solid #fff;transition:scale .16s}
+.pin-name{background:white;border-radius:8px;white-space:nowrap;padding:5px 11px;font-size:14px;letter-spacing:-.02em;font-weight:730;max-width:175px;overflow:hidden;text-overflow:ellipsis}
+.pin:hover,.pin:focus-visible,.leg:hover{z-index:9999!important}
+.pin:hover .marker,.pin:focus-visible .marker,.leg:hover svg{scale:1.13}
+.pin:hover .pin-name,.pin:focus-visible .pin-name{background:var(--ink);color:white}
+.pin:focus-visible .marker{outline:2px solid var(--ink);outline-offset:2px}
+.legend,.map-group,.expand-time,.mobile-add,.timeline{background:white;box-shadow:var(--shadow),0 0 0 1px #12253109;border-radius:12px}
+.legend,.map-error,.expand-time,.mobile-add{position:absolute;font-size:13px;font-weight:560;padding:12px 16px;display:flex;align-items:center;gap:17px;left:var(--pad);top:var(--pad)}
+.legend span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.legend span::before{content:'';width:25px;height:0;border-top:3px solid var(--track)}
+.legend span+span::before{border-top-style:dashed}
+.map-tools{position:absolute;right:var(--pad);top:var(--pad);display:grid;gap:11px}
+.map-layers{position:absolute;top:var(--pad);right:calc(var(--pad) + 54px);display:flex;gap:2px;background:#fff;padding:4px;box-shadow:var(--shadow);border-radius:12px}
+.map-layers button{display:flex;align-items:center;justify-content:center;height:35px;gap:7px;padding:0 12px;color:#44535c;font-size:13px;font-weight:620;border-radius:9px}
+.map-layers button:hover{background:var(--paper)}
+.map-layers button[aria-pressed=true]{background:#e5f2ee;color:#12695f}
+.compact-tools .map-layers{right:var(--pad)}
+.satellite .place{color:white;text-shadow:0 1px 3px #08161c,0 0 3px #08161c,0 0 6px #08161c}
+.satellite .town::before,.satellite .capital::before{background:white;box-shadow:0 1px 4px #08161c}
+.satellite .pan .halo{opacity:.95}
+.satellite .marker,.satellite .pin-name{box-shadow:0 2px 6px #06121677}
+.map-group{display:grid}
+.map-tools button{border-radius:11px;width:42px;height:42px;display:grid;place-items:center}
+.map-tools .map-group button+button{border-top:1px solid var(--line);border-radius:0 0 11px 11px}
+.map-tools .map-group button:first-child{border-radius:11px 11px 0 0}
+.map-tools button:not(:disabled):hover,.expand-time:hover,.mobile-add:hover{background:#f4f6f5}
+.map-tools button[aria-pressed=true]{color:var(--accent-ink)}
+.map-error{background:white;top:82px;right:auto;max-width:calc(100% - var(--pad) - 92px);border-radius:8px}
+.timeline,.expand-time,.mobile-add{position:absolute;bottom:var(--pad);left:var(--pad);top:auto;gap:9px}
+.mobile-add{bottom:141px}
+.collapsed .mobile-add{left:auto;right:var(--pad);bottom:var(--pad)}
+.timeline{right:var(--pad);display:flex;padding:15px 12px 14px 18px;gap:8px;border-radius:17px;box-shadow:0 4px 24px #1c344b1a,0 0 0 1px #1b374210}
+.time-scroll{flex:1;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d6dcd8 transparent}
+.time-days{display:grid}
+.time-days span{text-align:center;color:#748089;font-size:12px;font-weight:530;line-height:1.25}
+.time-days b{display:block;color:var(--ink);margin-top:3px;font-size:15px;font-weight:690}
+.time-bars{position:relative;height:30px;margin:10px 0 1px}
+.time-bars button{position:absolute;height:30px;padding:0 2px;white-space:nowrap;display:block}
+.time-bars button span{display:block;background:color-mix(in srgb,var(--color) 17%,white);color:color-mix(in srgb,var(--color) 72%,black);font-size:13px;letter-spacing:-.01em;line-height:30px;border-radius:7px;font-weight:720;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.time-bars button:hover span{background:var(--color);color:white}
+.collapse-time{display:grid;place-items:center;flex:none;width:27px;border-left:1px solid var(--line);padding-left:9px;color:var(--muted)}
+.collapse-time:hover{color:var(--accent)}
+.time-scroll:focus-visible{outline-offset:-1px}
+.attribution a{color:inherit;pointer-events:auto}
+.streets .attribution,.satellite .attribution{background:#fffe;padding:1px 6px;border-radius:4px}
+.attribution{position:absolute;bottom:3px;right:var(--pad);font-size:10px;font-weight:500;color:#45616c;text-shadow:0 1px 2px #fff;pointer-events:none}
+@container(max-width:660px){
+  .map-layers button{width:34px;padding:0}
+  .map-layers button span{display:none}
+  .attribution{left:var(--pad);text-align:right}
+}
+@container(max-width:640px){
+  .marker{width:32px;height:32px;border-width:2px;font-size:14px}
+  .pin-name{font-size:12px;padding:4px 8px}
+  .pan path{stroke-width:2.5}
+  .pan .ground{stroke-width:2.2}
+  .pan .ground.halo{stroke-width:4.6}
+  .pan .halo{stroke-width:5}
+  .leg{height:26px;width:26px}
+  .legend,.expand-time,.mobile-add{font-size:12px;padding:10px 12px;gap:11px}
+  .legend span::before{width:19px;border-top-width:2px}
+  .timeline{padding:10px 8px 10px 11px;gap:3px;border-radius:13px}
+  .time-days span{font-size:11px}
+  .time-days b{font-size:14px}
+  .time-bars{margin-top:7px}
+  .time-bars button span{font-size:12px}
+  .map-tools button{width:37px;height:37px}
+  .mobile-add{bottom:119px}
+}
+@media(max-height:560px){
+  .timeline{padding:7px 10px}
+  .time-days{display:none}
+  .time-bars{margin-top:0}
+  .mobile-add{bottom:76px}
+  .map-tools{gap:7px}
+  .map-tools button{height:32px;width:32px}
+}
+@container(max-width:500px){
+  .route:not(.compact-tools) .map-layers{right:calc(var(--pad) + 47px)}
+  .legend{gap:7px;padding:10px;font-size:11px;flex-direction:column;align-items:flex-start}
+  .dropping .outing-tools span{display:none}
+  .time-days span b{font-size:12px}
+  .time-bars button span{font-size:11px}
+  .pin{height:34px;width:34px}
+}
+.island{font-size:12px;color:#405967;font-weight:600;text-shadow:0 1px 3px #fff}
+.island+.town{color:#59656a}
+
+.compact-tools .map-tools{top:auto;bottom:119px;display:flex;gap:6px}
+.compact-tools .map-tools button{width:34px;height:36px}
+.compact-tools .map-tools div.map-group{display:flex}
+.compact-tools .map-group button+button{border-top:none;border-left:1px solid var(--line);border-radius:0 10px 10px 0}
+.compact-tools .map-group button:first-child{border-radius:10px 0 0 10px}
+.compact-tools.collapsed .map-tools{bottom:69px}
+@media(max-height:560px){
+  .compact-tools .map-tools{bottom:76px}
+}
+@media(max-width:370px){
+  .time-days b{font-size:11px}
+  .time-scroll{scroll-snap-type:x proximity}
+  .time-days span{scroll-snap-align:start}
+}
